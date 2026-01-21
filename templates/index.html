@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+    <title>AutoMail AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+</head>
+<body>
+
+<div class="card">
+    <h1>📧 AutoMail AI</h1>
+    <p>Suba um PDF ou TXT de email para classificar.</p>
+    
+    <input type="file" id="fileInput" style="display: none" accept=".pdf,.txt">
+    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <span id="fileName">Clique para escolher um arquivo</span>
+    </div>
+
+    <button onclick="enviarArquivo()" id="btnEnviar">Analisar com IA</button>
+    <div class="spinner" id="loading"></div>
+
+    <div id="resultado"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
