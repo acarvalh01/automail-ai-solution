@@ -10,7 +10,7 @@ O **AutoMail AI** analisa emails (via upload de arquivos ou texto direto), class
 * **Múltiplas Entradas:** Upload de PDF/TXT ou Texto direto.
 * **Sugestão de Resposta:** A IA redige um rascunho de resposta educada e coerente com a categoria do email.
 * **Interface Moderna:** Feedback visual de carregamento, sistema de abas para alternância de modos e design responsivo.
-* **Consistência:**Parâmetros de temperatura ajustados para garantir respostas determinísticas e profissionais.
+* **Consistência:** Parâmetros de temperatura ajustados para garantir respostas determinísticas e profissionais.
 
 ## 🛠️ Tecnologias
 * **Backend:** Python (Flask), PyPDF2.
