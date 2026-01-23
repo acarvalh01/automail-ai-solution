@@ -1,32 +1,58 @@
+let modoAtual = 'file'; // Começa no modo arquivo
+
+// 1. Alternar entre Abas
+function alternarAba(modo) {
+    modoAtual = modo;
+    
+    // Muda a cor dos botões
+    document.getElementById('tabFile').className = modo === 'file' ? 'tab active' : 'tab';
+    document.getElementById('tabText').className = modo === 'text' ? 'tab active' : 'tab';
+    
+    // Esconde uma div e mostra a outra
+    document.getElementById('sectionFile').style.display = modo === 'file' ? 'block' : 'none';
+    document.getElementById('sectionText').style.display = modo === 'text' ? 'block' : 'none';
+    
+    // Limpa erros/resultados antigos
+    document.getElementById('resultado').style.display = 'none';
+}
+
+// 2. Atualizar nome do arquivo
 const fileInput = document.getElementById('fileInput');
-const fileNameSpan = document.getElementById('fileName');
+if(fileInput) {
+    fileInput.addEventListener('change', function() {
+        if(this.files[0]) document.getElementById('fileName').innerText = this.files[0].name;
+    });
+}
 
-// Mostra o nome do arquivo quando selecionado
-fileInput.addEventListener('change', function() {
-    if (this.files && this.files.length > 0) {
-        fileNameSpan.textContent = this.files[0].name;
-    }
-});
+// 3. Resetar Tela
+function resetarTela() {
+    fileInput.value = "";
+    document.getElementById('textInput').value = "";
+    document.getElementById('fileName').innerText = "Clique para escolher um arquivo";
+    document.getElementById('resultado').style.display = 'none';
+}
 
-async function enviarArquivo() {
-    const file = fileInput.files[0];
-    if (!file) {
-        alert("Por favor, selecione um arquivo primeiro!");
-        return;
-    }
-
-    // Interface: Mostra carregando
+// 4. Enviar para a IA
+async function enviarConteudo() {
     const btn = document.getElementById('btnEnviar');
     const spinner = document.getElementById('loading');
     const resDiv = document.getElementById('resultado');
+    const textInput = document.getElementById('textInput');
     
+    const formData = new FormData();
+
+    if (modoAtual === 'file') {
+        if (!fileInput.files[0]) { alert("Selecione um arquivo!"); return; }
+        formData.append('file', fileInput.files[0]);
+    } else {
+        if (!textInput.value.trim()) { alert("Digite o texto!"); return; }
+        formData.append('text', textInput.value);
+    }
+
     btn.disabled = true;
-    btn.innerText = "Analisando...";
+    btn.innerText = "Processando...";
     spinner.style.display = "block";
     resDiv.style.display = "none";
-
-    const formData = new FormData();
-    formData.append('file', file);
 
     try {
         const response = await fetch('http://127.0.0.1:5000/analysis', {
@@ -35,29 +61,25 @@ async function enviarArquivo() {
         });
 
         const data = await response.json();
-        
-        // Exibe o resultado
+        resDiv.style.display = "block";
         resDiv.className = response.ok ? 'sucesso' : 'erro';
-        resDiv.style.display = "block";
-        
-        if (data.analise) {
-            // Formata o JSON bonito se vier como texto
-            try {
-                const jsonAnalise = JSON.parse(data.analise);
-                resDiv.innerHTML = `<strong>Categoria:</strong> ${jsonAnalise.categoria}<br><br><strong>Sugestão de Resposta:</strong> ${jsonAnalise.resposta_sugerida}`;
-            } catch(e) {
-                resDiv.innerText = data.analise;
-            }
-        } else {
-            resDiv.innerText = data.erro || "Erro desconhecido";
-        }
 
-    } catch (error) {
-        resDiv.className = 'erro';
+        if (data.analise) {
+            try {
+                const json = JSON.parse(data.analise);
+                resDiv.innerHTML = `<strong>Categoria:</strong> ${json.categoria}<br><br><strong>Resposta:</strong><br>${json.resposta_sugerida}`;
+            } catch(e) { resDiv.innerText = data.analise; }
+        } else {
+            resDiv.innerText = data.erro || "Erro";
+        }
+    } 
+    
+    catch (e) {
+        resDiv.innerText = "Erro: " + e.message;
         resDiv.style.display = "block";
-        resDiv.innerText = "Erro na conexão: " + error.message;
-    } finally {
-        // Restaura os botões
+    } 
+    
+    finally {
         btn.disabled = false;
         btn.innerText = "Analisar com IA";
         spinner.style.display = "none";

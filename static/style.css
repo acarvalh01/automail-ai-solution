@@ -1,4 +1,3 @@
-
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f0f2f5;
@@ -8,6 +7,7 @@ body {
     height: 100vh;
     margin: 0;
 }
+
 .card {
     background: white;
     padding: 2rem;
@@ -17,7 +17,11 @@ body {
     max-width: 400px;
     text-align: center;
 }
-h1 { color: #1a73e8; margin-bottom: 1.5rem; }
+
+h1 { color: #1a73e8; 
+    margin-bottom: 1.5rem; 
+}
+
 .upload-area {
     border: 2px dashed #ccc;
     padding: 2rem;
@@ -26,7 +30,12 @@ h1 { color: #1a73e8; margin-bottom: 1.5rem; }
     cursor: pointer;
     transition: 0.3s;
 }
-.upload-area:hover { border-color: #1a73e8; background-color: #f8f9fa; }
+
+.upload-area:hover { 
+    border-color: #1a73e8; 
+    background-color: #f8f9fa; 
+}
+
 button {
     background-color: #1a73e8;
     color: white;
@@ -38,8 +47,17 @@ button {
     width: 100%;
     transition: 0.3s;
 }
-button:hover { background-color: #1557b0; }
-button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+button:hover { 
+    background-color: #1557b0; 
+}
+
+button:disabled { 
+    background-color: #ccc; 
+    cursor: not-allowed; 
+}
+
+
 #resultado {
     margin-top: 1.5rem;
     padding: 1rem;
@@ -48,7 +66,112 @@ button:disabled { background-color: #ccc; cursor: not-allowed; }
     text-align: left;
     white-space: pre-wrap;
 }
-.sucesso { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-.erro { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-.spinner { display: none; margin: 10px auto; width: 30px; height: 30px; border: 3px solid #f3f3f3; border-top: 3px solid #1a73e8; border-radius: 50%; animation: spin 1s linear infinite; }
+.sucesso { 
+    background-color: #cee3ff; 
+    color: #003479; 
+    border: 1px solid #cee3ff; 
+}
+
+.erro { 
+    background-color: #f8d7da; 
+    color: #721c24; 
+    border: 1px solid #f5c6cb; 
+}
+
+.spinner { 
+    display: none; 
+    margin: 10px auto; 
+    width: 30px; 
+    height: 30px; 
+    border: 3px solid #f3f3f3; 
+    border-top: 3px solid #1a73e8; 
+    border-radius: 50%; 
+    animation: spin 1s linear infinite; 
+}
+
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Estilos das Abas */
+.tab-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background: transparent;
+    color: #666;
+    border: 2px solid #e0e0e0;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    width: auto; 
+}
+.tab:hover {
+    background-color: #1a73e8; 
+    color: white;              
+    border-color: #1a73e8;
+}
+
+.tab.active {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+    border-color: #1a73e8;
+}
+
+/* Área de Texto */
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    box-sizing: border-box;
+    margin-bottom: 15px; 
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+/* Container dos Botões de Ação */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#btnEnviar {
+    flex: 4;
+}
+
+#btnReset {
+    flex: 1; 
+    background-color: #f8f9fa;
+    color: #5f6368;
+    border: 1.5px solid #dadce0;
+    font-size: 20px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+#btnReset:hover {
+    background-color: #e8eaed;
+    border-color: #1557b0;
+}
+
+.bnt-icon {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+#resultado {
+    text-align: left !important;
+}
