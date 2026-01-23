@@ -39,4 +39,4 @@ O **AutoMail AI** analisa emails (via upload de arquivos ou texto direto), class
 
 ---
 Desenvolvido por Ana Laysa Carvalho.
-*linkedin.com/in/ana-laysa-carvalho-83ab49207
+* **linkedin.com/in/ana-laysa-carvalho-83ab49207**
