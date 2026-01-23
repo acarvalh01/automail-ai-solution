@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+    <title>AutoMail AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+</head>
+<body>
+
+
+<div class="card">
+<h1>📧 AutoMail AI</h1>
+
+<div class="tab-container">
+    <button id="tabFile" class="tab active" onclick="alternarAba('file')">Arquivo</button>
+    <button id="tabText" class="tab" onclick="alternarAba('text')">Texto</button>
+</div>
+
+<div id="sectionFile">
+    <p>Suba um PDF ou TXT de email.</p>
+    <input type="file" id="fileInput" style="display: none" accept=".pdf,.txt">
+    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <span id="fileName">Clique para escolher um arquivo</span>
+    </div>
+</div>
+
+<div id="sectionText" style="display: none;">
+    <p>Cole o texto do email aqui:</p>
+    <textarea id="textInput" placeholder="Ex: Prezada equipe..."></textarea>
+</div>
+
+<div class="action-buttons">
+    <button onclick="enviarConteudo()" id="btnEnviar">Analisar com IA</button>
+        <button onclick="resetarTela()" id="btnReset" title="Limpar tudo"><img src="{{ url_for('static', filename='img/botão-recarregar.png') }}" alt="botão de recarregar" class="bnt-icon"></button>
+</div>
+
+<div class="spinner" id="loading"></div>
+<div id="resultado"></div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
