@@ -35,15 +35,20 @@ def analyze_email():
     conteudo_email = ""
     
     try:
-        # ---Verifica se veio um arquivo---
+        # --- 1. Verifica se veio um ARQUIVO ---
         if 'file' in request.files and request.files['file'].filename != '':
             arquivo = request.files['file']
-            if arquivo.filename.endswith('.pdf'):
+            filename = arquivo.filename.lower()
+
+            # VALIDAÇÃO DE TIPO DE ARQUIVO
+            if filename.endswith('.pdf'):
                 conteudo_email = ler_pdf(arquivo)
-            else:
+            elif filename.endswith('.txt'):
                 conteudo_email = arquivo.read().decode('utf-8')
+            else:
+                return jsonify({"erro": "Formato inválido! Envie apenas arquivos .PDF ou .TXT"}), 400
         
-        # ---Verifica se veio texto direto---
+        # --- 2. Verifica se veio TEXTO direto ---
         elif 'text' in request.form and request.form['text'].strip() != '':
             conteudo_email = request.form['text']
             
@@ -62,7 +67,7 @@ def analyze_email():
         TAREFAS:
         1. Classifique a categoria estritamente baseada nos critérios acima.
         2. Escreva uma sugestão de resposta curta e profissional.
-        3. Inicie o texto com Prezado(a) [Nome] de quem enviou e finalise com "Atenciosamente, [Seu nome]".
+        3. Inicie o texto com Prezado(a) [Nome] de quem enviou e finalise com "Atenciosamente, [Seu nome]!".
 
         RESPOSTA JSON OBRIGATÓRIA: 
         {"categoria": "...", "resposta_sugerida": "..."}

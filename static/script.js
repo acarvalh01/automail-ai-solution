@@ -42,8 +42,26 @@ async function enviarConteudo() {
     const formData = new FormData();
 
     if (modoAtual === 'file') {
-        if (!fileInput.files[0]) { alert("Selecione um arquivo!"); return; }
-        formData.append('file', fileInput.files[0]);
+        const arquivo = fileInput.files[0];
+
+        // 1. Verifica se selecionou
+        if (!arquivo) {
+            alert("Por favor, selecione um arquivo!");
+            return;
+        }
+
+        // 2. NOVA VALIDAÇÃO: Verifica a extensão
+        const nomeArquivo = arquivo.name.toLowerCase();
+        if (!nomeArquivo.endsWith('.pdf') && !nomeArquivo.endsWith('.txt')) {
+            alert("Erro: Apenas arquivos PDF ou TXT são permitidos!");
+            // Limpa o input para forçar nova escolha
+            fileInput.value = ""; 
+            document.getElementById('fileName').innerText = "Clique para escolher um arquivo";
+            return;
+        }
+
+        formData.append('file', arquivo);
+
     } else {
         if (!textInput.value.trim()) { alert("Digite o texto!"); return; }
         formData.append('text', textInput.value);
