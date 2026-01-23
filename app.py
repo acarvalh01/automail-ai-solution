@@ -33,7 +33,7 @@ def home():
 
 # --- ROTA 2: Aceita Arquivo OU Texto ---
 @app.route('/analysis', methods=['POST'])
-def analyze_email():
+def analysis_email():
     conteudo_email = ""
     
     try:
@@ -69,10 +69,18 @@ def analyze_email():
         TAREFAS:
         1. Classifique a categoria estritamente baseada nos critérios acima.
         2. Escreva uma sugestão de resposta curta e profissional.
-        3. Inicie o texto com Prezado(a) [Nome] de quem enviou e finalise com "Atenciosamente, [Seu nome]!".
+        3. REGRA DE SAUDAÇÃO: Tente identificar o nome do remetente. 
+           - Se encontrar: Inicie com "Prezado(a) [Nome],".
+           - Se NÃO encontrar: Inicie apenas com "Prezado(a),".
+        4.REGRA DE ASSINATURA: SEMPRE finalize a resposta EXATAMENTE com o texto: "Atenciosamente, [Seu Nome]!".
+        IMPORTANTE: NÃO substitua "[Seu Nome]" por nenhum nome real ou fictício. Mantenha os colchetes.
 
-        RESPOSTA JSON OBRIGATÓRIA: 
-        {"categoria": "...", "resposta_sugerida": "..."}
+        FORMATO DE RESPOSTA (JSON OBRIGATÓRIO):
+        Você deve responder APENAS um objeto JSON com esta estrutura exata:
+        {
+            "categoria": "Produtivo ou Improdutivo",
+            "resposta_sugerida": "Texto da resposta aqui..."
+        }
         """
 
         completion = client.chat.completions.create(
