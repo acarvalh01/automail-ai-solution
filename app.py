@@ -20,7 +20,9 @@ client = OpenAI(
 def ler_pdf(arquivo):
     leitor = PyPDF2.PdfReader(arquivo)
     texto = ""
-    for pagina in leitor.pages:
+    for i, pagina in enumerate(leitor.pages):
+        if i >= 3: 
+            break
         texto += pagina.extract_text() + "\n"
     return texto
 
