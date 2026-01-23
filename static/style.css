@@ -63,7 +63,7 @@ button:disabled {
     padding: 1rem;
     border-radius: 6px;
     display: none;
-    text-align: left;
+    text-align: left !important;
     white-space: pre-wrap;
 }
 .sucesso { 
@@ -170,8 +170,4 @@ textarea:focus {
     width: 35px;
     height: 35px;
     object-fit: contain;
-}
-
-#resultado {
-    text-align: left !important;
 }
